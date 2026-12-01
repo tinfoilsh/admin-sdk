@@ -1,10 +1,13 @@
 # Tinfoil Admin SDK
 
+[![CI](https://github.com/tinfoilsh/admin-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/tinfoilsh/admin-sdk/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/tinfoilsh/admin-sdk/go.svg)](https://pkg.go.dev/github.com/tinfoilsh/admin-sdk/go)
+[![crates.io](https://img.shields.io/crates/v/tinfoil-admin-sdk.svg)](https://crates.io/crates/tinfoil-admin-sdk)
+[![docs.rs](https://img.shields.io/docsrs/tinfoil-admin-sdk)](https://docs.rs/tinfoil-admin-sdk)
+
 Go, Rust and TypeScript SDKs for interacting with the [Tinfoil Admin API](https://docs.tinfoil.sh/admin/admin-api). Every request requires an [admin API key](https://docs.tinfoil.sh/admin/get-admin-key).
 
 ## Go
-
-[API reference](https://pkg.go.dev/github.com/tinfoilsh/admin-sdk/go)
 
 ```go
 import (
@@ -17,8 +20,6 @@ containers, err := apis.NewContainersAPI(client).ListContainers(ctx)
 ```
 
 ## Rust
-
-[API reference](https://docs.rs/tinfoil-admin-sdk)
 
 ```rust
 use tinfoil_admin_sdk::apis::ContainersApi;
