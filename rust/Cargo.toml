@@ -1,8 +1,9 @@
 [package]
-name = "tinfoil-admin"
+name = "tinfoil-admin-sdk"
 version = "0.1.0"
 edition = "2024"
 description = "Manage inference API keys, read usage and invoices, and manage Tinfoil confidential containers, their configuration, and the organization resources they use. Authenticate with an admin API key sent as a bearer token."
+license = "Apache-2.0"
 
 [dependencies]
 reqwest = { version = "0.12", features = ["json", "multipart"] }

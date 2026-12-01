@@ -27,3 +27,8 @@ for target in go:go-http rust:rust-reqwest typescript:typescript-fetch; do
   rm -rf "${target%%:*}"
   "$nexus" generate -i "$tmp/openapi.yaml" -o "${target%%:*}" -g "${target#*:}"
 done
+
+cp LICENSE rust/
+{ echo; sed -n '/^```rust$/,/^```$/p' README.md; } >> rust/README.md
+perl -pi -e 's/^description = .*\K/\nlicense = "Apache-2.0"/' rust/Cargo.toml
+perl -pi -e 's/^#!\[allow\(clippy::all\)\]\K/\n#![cfg_attr(not(doctest), doc = include_str!("..\/README.md"))]/' rust/src/lib.rs

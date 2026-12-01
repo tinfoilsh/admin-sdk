@@ -5,6 +5,7 @@
 // Manage inference API keys, read usage and invoices, and manage Tinfoil confidential containers, their configuration, and the organization resources they use. Authenticate with an admin API key sent as a bearer token.
 
 #![allow(clippy::all)]
+#![cfg_attr(not(doctest), doc = include_str!("../README.md"))]
 
 pub mod apis;
 pub mod models;
