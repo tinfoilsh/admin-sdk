@@ -4,6 +4,8 @@ Go, Rust and TypeScript SDKs for interacting with the [Tinfoil Admin API](https:
 
 ## Go
 
+[API reference](https://pkg.go.dev/github.com/tinfoilsh/admin-sdk/go)
+
 ```go
 import (
 	"github.com/tinfoilsh/admin-sdk/go/apis"
@@ -15,6 +17,8 @@ containers, err := apis.NewContainersAPI(client).ListContainers(ctx)
 ```
 
 ## Rust
+
+[API reference](https://docs.rs/tinfoil-admin-sdk)
 
 ```rust
 use tinfoil_admin_sdk::apis::ContainersApi;
