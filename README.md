@@ -17,8 +17,8 @@ containers, err := apis.NewContainersAPI(client).ListContainers(ctx)
 ## Rust
 
 ```rust
-use tinfoil_admin::apis::ContainersApi;
-use tinfoil_admin::runtime::{auth::BearerAuth, client::Client};
+use tinfoil_admin_sdk::apis::ContainersApi;
+use tinfoil_admin_sdk::runtime::{auth::BearerAuth, client::Client};
 
 let client = Client::new("https://api.tinfoil.sh").with_auth(BearerAuth::new(std::env::var("TINFOIL_ADMIN_KEY")?));
 let containers = ContainersApi::new(&client).list_containers().await?;

@@ -2,7 +2,7 @@
 module_path = "github.com/tinfoilsh/admin-sdk/go"
 
 [rust-reqwest]
-crate_name = "tinfoil-admin"
+crate_name = "tinfoil-admin-sdk"
 
 [typescript-fetch]
 package_scope = "@tinfoilsh"

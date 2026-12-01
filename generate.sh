@@ -27,3 +27,6 @@ for target in go:go-http rust:rust-reqwest typescript:typescript-fetch; do
   rm -rf "${target%%:*}"
   "$nexus" generate -i "$tmp/openapi.yaml" -o "${target%%:*}" -g "${target#*:}"
 done
+
+cp LICENSE rust/
+perl -pi -e 's/^description = .*\K/\nlicense = "Apache-2.0"/' rust/Cargo.toml
