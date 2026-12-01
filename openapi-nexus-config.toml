@@ -1,0 +1,10 @@
+[go-http]
+module_path = "github.com/tinfoilsh/admin-sdk/go"
+
+[rust-reqwest]
+crate_name = "tinfoil-admin"
+
+[typescript-fetch]
+package_scope = "@tinfoilsh"
+package_name = "admin"
+toolchain = "vp"

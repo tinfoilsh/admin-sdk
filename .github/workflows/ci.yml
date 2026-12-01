@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  sdk:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Push the regenerated SDK branch.
+      pull-requests: write # Open the regeneration pull request.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Fetch the published API document
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: curl -fsSL -o openapi.yaml https://api.tinfoil.sh/openapi.yaml
+
+      - name: Generate
+        run: ./generate.sh
+
+      - name: Check the generated code is current
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        run: |
+          git add -A
+          git diff --cached --exit-code --stat
+
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go/go.mod
+          cache: false
+
+      - name: Vet Go
+        working-directory: go
+        run: go vet ./...
+
+      - name: Check Rust
+        working-directory: rust
+        run: cargo check
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 12.23.0
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+
+      - name: Build TypeScript
+        working-directory: typescript
+        run: |
+          pnpm install --no-frozen-lockfile
+          pnpm exec tsc --noEmit
+          pnpm run build
+
+      - name: Propose the regenerated SDK
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        with:
+          branch: regenerate
+          commit-message: "feat: regenerate from the published API document"
+          title: "feat: regenerate from the published API document"
+          body: Regenerated from https://api.tinfoil.sh/openapi.yaml.
