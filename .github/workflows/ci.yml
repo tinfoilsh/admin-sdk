@@ -14,22 +14,16 @@ jobs:
   sdk:
     runs-on: ubuntu-latest
     permissions:
-      contents: write # Push the regenerated SDK branch.
-      pull-requests: write # Open the regeneration pull request.
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Fetch the published API document
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: curl -fsSL -o openapi.yaml https://api.tinfoil.sh/openapi.yaml
-
       - name: Generate
         run: ./generate.sh
 
       - name: Check the generated code is current
-        if: github.event_name == 'push' || github.event_name == 'pull_request'
         run: |
           git add -A
           git diff --cached --exit-code --stat
@@ -61,12 +55,3 @@ jobs:
           pnpm install --no-frozen-lockfile
           pnpm exec tsc --noEmit
           pnpm run build
-
-      - name: Propose the regenerated SDK
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
-        with:
-          branch: regenerate
-          commit-message: "feat: regenerate from the published API document"
-          title: "feat: regenerate from the published API document"
-          body: Regenerated from https://api.tinfoil.sh/openapi.yaml.

@@ -6,6 +6,12 @@
 package models
 
 type Volume struct {
+	// When storage billing for the volume ended, or null while it is billed.
+	BillingEndedAt *string `json:"billing_ended_at,omitempty"`
+	// ID of the organization that owns the volume, or null for a personal volume.
+	ClerkOrgId *string `json:"clerk_org_id,omitempty"`
+	// ID of the user who owns a personal volume, or null for an organization volume.
+	ClerkUserId *string `json:"clerk_user_id,omitempty"`
 	// Container the volume is attached to, if any.
 	ContainerId *string `json:"container_id,omitempty"`
 	CreatedAt *string `json:"created_at,omitempty"`

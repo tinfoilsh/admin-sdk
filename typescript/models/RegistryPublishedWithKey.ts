@@ -5,7 +5,7 @@
  * Manage inference API keys, read usage and invoices, and manage Tinfoil confidential containers, their configuration, and the organization resources they use. Authenticate with an admin API key sent as a bearer token.
  */
 /**
- * The admin key a revision was published with. Present only when an admin key published it.
+ * The admin key a revision was published with. Present only when an admin key published it, and only to the revision's owner.
  */
 export interface RegistryPublishedWithKey {
   /**

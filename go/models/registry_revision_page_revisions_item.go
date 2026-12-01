@@ -19,7 +19,8 @@ type RegistryRevisionPageRevisionsItem struct {
 	Id string `json:"id"`
 	Name string `json:"name"`
 	Private bool `json:"private"`
-	PublishedAt string `json:"published_at"`
+	// When the revision was first endorsed, or null while endorsement is pending.
+	PublishedAt *string `json:"published_at,omitempty"`
 	PublishedWithKey *RegistryPublishedWithKey `json:"published_with_key,omitempty"`
 	Source *RegistryRevisionSource `json:"source,omitempty"`
 }

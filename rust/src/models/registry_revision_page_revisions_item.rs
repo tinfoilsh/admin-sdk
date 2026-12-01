@@ -24,7 +24,9 @@ pub struct RegistryRevisionPageRevisionsItem {
     pub id: String,
     pub name: String,
     pub private: bool,
-    pub published_at: String,
+    /// When the revision was first endorsed, or null while endorsement is pending.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub published_at: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub published_with_key: Option<super::RegistryPublishedWithKey>,
     #[serde(skip_serializing_if = "Option::is_none", default)]

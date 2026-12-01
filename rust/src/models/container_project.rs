@@ -8,8 +8,20 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ContainerProject {
+    /// ID of the organization that owns the project.
+    pub clerk_org_id: String,
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub created_at: Option<String>,
+    /// Position of the project within its group.
+    pub display_order: i64,
+    /// GitHub's numeric ID for the repository, or null when it is unknown.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub github_repository_id: Option<i64>,
+    /// Name of the group the project is shown in, or null when it is ungrouped.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub group_name: Option<String>,
+    /// Position of the project's group.
+    pub group_order: i64,
     /// Whether updates hold new versions for review unless the request says otherwise. False for new projects.
     pub hold_by_default: bool,
     #[serde(skip_serializing_if = "Option::is_none", default)]

@@ -117,10 +117,10 @@ impl<'a> ApiKeysApi<'a> {
     /// Delete API key
     pub async fn delete_api_key(
         &self,
-        public_id: &str,
+        key_id: &str,
     ) -> Result<DeleteApiKeyResponse, DeleteApiKeyError> {
-        let mut path = "/api/keys/id/{public_id}".to_string();
-        path = path.replace("{public_id}", &public_id.to_string());
+        let mut path = "/api/keys/id/{keyID}".to_string();
+        path = path.replace("{keyID}", &key_id.to_string());
         let req = self.client.request(reqwest::Method::DELETE, &path).await?;
         let resp = self.client.send(req).await?;
         let status_code = resp.status().as_u16();
@@ -169,11 +169,11 @@ impl<'a> ApiKeysApi<'a> {
     /// Omitted fields keep their values.
     pub async fn update_api_key(
         &self,
-        public_id: &str,
+        key_id: &str,
         body: &crate::models::ApiKeyUpdateRequest,
     ) -> Result<UpdateApiKeyResponse, UpdateApiKeyError> {
-        let mut path = "/api/keys/id/{public_id}".to_string();
-        path = path.replace("{public_id}", &public_id.to_string());
+        let mut path = "/api/keys/id/{keyID}".to_string();
+        path = path.replace("{keyID}", &key_id.to_string());
         let mut req = self.client.request(reqwest::Method::PATCH, &path).await?;
         req = req.json(&body);
         let resp = self.client.send(req).await?;

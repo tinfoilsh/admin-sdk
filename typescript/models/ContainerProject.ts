@@ -5,7 +5,27 @@
  * Manage inference API keys, read usage and invoices, and manage Tinfoil confidential containers, their configuration, and the organization resources they use. Authenticate with an admin API key sent as a bearer token.
  */
 export interface ContainerProject {
+  /**
+   * ID of the organization that owns the project.
+   */
+  readonly clerk_org_id: string;
   readonly created_at: string | null;
+  /**
+   * Position of the project within its group.
+   */
+  readonly display_order: number;
+  /**
+   * GitHub's numeric ID for the repository, or null when it is unknown.
+   */
+  readonly github_repository_id: number | null;
+  /**
+   * Name of the group the project is shown in, or null when it is ungrouped.
+   */
+  readonly group_name: string | null;
+  /**
+   * Position of the project's group.
+   */
+  readonly group_order: number;
   /**
    * Whether updates hold new versions for review unless the request says otherwise. False for new projects.
    */

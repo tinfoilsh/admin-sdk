@@ -452,9 +452,9 @@ func (d *DeleteApiKeyUnexpected) Body() []byte {
 
 // DeleteApiKey — Delete API key
 func (a *ApiKeysAPI) DeleteApiKey(ctx context.Context,
-	publicId string) (*DeleteApiKeyResponse, error) {
-	path := "/api/keys/id/{public_id}"
-	path = strings.Replace(path, "{public_id}", publicId, 1)
+	keyId string) (*DeleteApiKeyResponse, error) {
+	path := "/api/keys/id/{keyID}"
+	path = strings.Replace(path, "{keyID}", keyId, 1)
 	req, err := a.client.NewRequest(ctx, "DELETE", path, nil, nil)
 	if err != nil {
 		return nil, err
@@ -622,10 +622,10 @@ func (d *UpdateApiKeyUnexpected) Body() []byte {
 // UpdateApiKey — Update API key
 //
 // Omitted fields keep their values.
-func (a *ApiKeysAPI) UpdateApiKey(ctx context.Context, publicId string,
+func (a *ApiKeysAPI) UpdateApiKey(ctx context.Context, keyId string,
 	body *models.ApiKeyUpdateRequest) (*UpdateApiKeyResponse, error) {
-	path := "/api/keys/id/{public_id}"
-	path = strings.Replace(path, "{public_id}", publicId, 1)
+	path := "/api/keys/id/{keyID}"
+	path = strings.Replace(path, "{keyID}", keyId, 1)
 	var bodyReader io.Reader
 	if body != nil {
 		buf, err := json.Marshal(body)

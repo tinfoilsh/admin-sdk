@@ -90,6 +90,12 @@ func (o *VolumeListItem) UnmarshalJSON(data []byte) error {
 			projected0.Write(value)
 		}
 		switch key {
+			case "billing_ended_at":
+
+			case "clerk_org_id":
+
+			case "clerk_user_id":
+
 			case "container_id":
 
 			case "created_at":

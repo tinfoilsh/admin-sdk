@@ -8,4 +8,6 @@ package models
 type ModelUsageAllOf2 struct {
 	// Cost in US dollars.
 	Cost float64 `json:"cost"`
+	// What the model is billed by. Omitted for a model without a price.
+	UsageMetric *string `json:"usage_metric,omitempty"`
 }

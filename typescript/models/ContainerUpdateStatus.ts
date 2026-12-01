@@ -7,6 +7,10 @@
 export interface ContainerUpdateStatus {
   readonly has_update: boolean;
   /**
+   * ID of the update candidate's deployment on its host. Present when has_update is true.
+   */
+  readonly update_deployment_id?: string;
+  /**
    * Present when has_update is true. pending is queued, deploying is submitted and booting, started means the enclave is running startup checks, ready means healthy and ready for traffic or held for promotion, and failed means deployment or startup checks failed.
    */
   readonly update_status?: 'pending' | 'deploying' | 'started' | 'ready' | 'failed';

@@ -5,7 +5,7 @@
  * Manage inference API keys, read usage and invoices, and manage Tinfoil confidential containers, their configuration, and the organization resources they use. Authenticate with an admin API key sent as a bearer token.
  */
 /**
- * The repository file and commit a revision was published from, with the state of the commit's checks when it was read. Present only on revisions published from a commit.
+ * The repository file and commit a revision was published from, with the state of the commit's checks when it was read. Present only on revisions published from a commit, and only to the revision's owner.
  */
 export interface RegistryRevisionSource {
   /**

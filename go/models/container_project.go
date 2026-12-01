@@ -6,7 +6,17 @@
 package models
 
 type ContainerProject struct {
+	// ID of the organization that owns the project.
+	ClerkOrgId string `json:"clerk_org_id"`
 	CreatedAt *string `json:"created_at,omitempty"`
+	// Position of the project within its group.
+	DisplayOrder int `json:"display_order"`
+	// GitHub's numeric ID for the repository, or null when it is unknown.
+	GithubRepositoryId *int64 `json:"github_repository_id,omitempty"`
+	// Name of the group the project is shown in, or null when it is ungrouped.
+	GroupName *string `json:"group_name,omitempty"`
+	// Position of the project's group.
+	GroupOrder int `json:"group_order"`
 	// Whether updates hold new versions for review unless the request says otherwise. False for new projects.
 	HoldByDefault bool `json:"hold_by_default"`
 	Id *string `json:"id,omitempty"`

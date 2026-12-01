@@ -8,6 +8,13 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ApiKey {
+    /// Whether the key is a chat key that Tinfoil Chat issued.
+    pub chat: bool,
+    /// ID of the organization that owns the key, or null for a personal key.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub clerk_org_id: Option<String>,
+    /// ID of the user who created the key.
+    pub clerk_user_id: String,
     /// Spend so far in nanodollars.
     pub cost_used_nanos: i64,
     pub created_at: String,
@@ -16,6 +23,8 @@ pub struct ApiKey {
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub expires_at: Option<String>,
     pub input_tokens_used: i64,
+    /// Whether the key is an admin key.
+    pub is_admin: bool,
     /// Whether the caller created the key.
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub is_owner: Option<bool>,
@@ -32,8 +41,9 @@ pub struct ApiKey {
     /// Output token cap, or null for none.
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub max_output_tokens: Option<i64>,
-    /// Custom metadata attached to the key.
-    pub metadata: serde_json::Value,
+    /// Custom metadata attached to the key, or null if it has none.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub metadata: Option<serde_json::Value>,
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub name: Option<String>,
     /// Whether the key's creator is emailed as any cap is approached or reached.
@@ -42,6 +52,9 @@ pub struct ApiKey {
     /// Stable identifier of the key. Use it to update or delete the key, and as key_id to filter usage.
     pub public_id: String,
     pub request_count: i64,
+    /// The admin key's scope, or null for an inference key.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub scope: Option<serde_json::Value>,
     /// Percentage of a cap at which the warning is sent.
     pub token_limit_notify_threshold_percent: i64,
     pub tokens_used: i64,

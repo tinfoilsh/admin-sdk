@@ -7,7 +7,7 @@ package models
 
 type UsageTimeSeriesDataPointsItemAllOf2 struct {
 	// Usage in the bucket by model ID.
-	Models map[string]ModelUsage `json:"models"`
+	Models map[string]UsageTimeSeriesDataPointsItemAllOf2ModelsAdditionalProperty `json:"models"`
 	// Start of the bucket.
 	Time string `json:"time"`
 }

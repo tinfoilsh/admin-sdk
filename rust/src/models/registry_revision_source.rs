@@ -6,7 +6,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// The repository file and commit a revision was published from, with the state of the commit's checks when it was read. Present only on revisions published from a commit.
+/// The repository file and commit a revision was published from, with the state of the commit's checks when it was read. Present only on revisions published from a commit, and only to the revision's owner.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RegistryRevisionSource {
     /// State of the commit's GitHub Actions runs when it was read. It is recorded for reference and does not decide whether the commit can be published.

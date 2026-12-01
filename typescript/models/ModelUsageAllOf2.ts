@@ -9,4 +9,8 @@ export interface ModelUsageAllOf2 {
    * Cost in US dollars.
    */
   readonly cost: number;
+  /**
+   * What the model is billed by. Omitted for a model without a price.
+   */
+  readonly usage_metric?: 'tokens' | 'requests';
 }

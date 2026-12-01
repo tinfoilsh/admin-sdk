@@ -31,14 +31,14 @@ export interface ApiDeleteApiKeyRequest {
   /**
    * The key's public_id, as returned by List API keys.
    */
-  publicId: string;
+  keyId: string;
 }
 
 export interface ApiUpdateApiKeyRequest {
   /**
    * The key's public_id, as returned by List API keys.
    */
-  publicId: string;
+  keyId: string;
   body: ApiKeyUpdateRequest;
 }
 
@@ -492,18 +492,15 @@ export class ApiKeysApi extends BaseAPI implements ApiKeysApiInterface {
     requestParameters: ApiDeleteApiKeyRequest,
     initOverrides?: RequestInit | InitOverrideFunction,
   ): Promise<DeleteApiKeyRawResponse> {
-    if (requestParameters['publicId'] === undefined || requestParameters['publicId'] === null) {
+    if (requestParameters['keyId'] === undefined || requestParameters['keyId'] === null) {
       throw new RequiredError(
-        'publicId',
-        'Required parameter "publicId" was null or undefined when calling deleteApiKeyRaw().',
+        'keyId',
+        'Required parameter "keyId" was null or undefined when calling deleteApiKeyRaw().',
       );
     }
     // Build path with path parameters
-    let urlPath = `/api/keys/id/{public_id}`;
-    urlPath = urlPath.replace(
-      `{public_id}`,
-      encodeURIComponent(String(requestParameters.publicId)),
-    );
+    let urlPath = `/api/keys/id/{keyID}`;
+    urlPath = urlPath.replace(`{keyID}`, encodeURIComponent(String(requestParameters.keyId)));
     // Build query parameters
     const queryParameters: HTTPQuery = {};
     // Build headers
@@ -611,10 +608,10 @@ export class ApiKeysApi extends BaseAPI implements ApiKeysApiInterface {
     requestParameters: ApiUpdateApiKeyRequest,
     initOverrides?: RequestInit | InitOverrideFunction,
   ): Promise<UpdateApiKeyRawResponse> {
-    if (requestParameters['publicId'] === undefined || requestParameters['publicId'] === null) {
+    if (requestParameters['keyId'] === undefined || requestParameters['keyId'] === null) {
       throw new RequiredError(
-        'publicId',
-        'Required parameter "publicId" was null or undefined when calling updateApiKeyRaw().',
+        'keyId',
+        'Required parameter "keyId" was null or undefined when calling updateApiKeyRaw().',
       );
     }
     if (requestParameters['body'] === undefined || requestParameters['body'] === null) {
@@ -624,11 +621,8 @@ export class ApiKeysApi extends BaseAPI implements ApiKeysApiInterface {
       );
     }
     // Build path with path parameters
-    let urlPath = `/api/keys/id/{public_id}`;
-    urlPath = urlPath.replace(
-      `{public_id}`,
-      encodeURIComponent(String(requestParameters.publicId)),
-    );
+    let urlPath = `/api/keys/id/{keyID}`;
+    urlPath = urlPath.replace(`{keyID}`, encodeURIComponent(String(requestParameters.keyId)));
     // Build query parameters
     const queryParameters: HTTPQuery = {};
     // Build headers

@@ -11,6 +11,12 @@ use serde::{Deserialize, Serialize};
 pub struct Container {
     /// Boot progress reported by the deployment as JSON, or null when none was reported.
     pub boot_stages: serde_json::Value,
+    /// ID of the organization that owns the container, or null for a personal container.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub clerk_org_id: Option<String>,
+    /// ID of the user who created the container.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub clerk_user_id: Option<String>,
     /// Saved tinfoil-config.yml contents.
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub config: Option<String>,
@@ -30,6 +36,10 @@ pub struct Container {
     pub deploy_completed_at: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub deploy_started_at: Option<String>,
+    /// Whether the container was launched with confidential computing mode turned off.
+    pub disable_cc_mode: bool,
+    /// Position of the container within its project.
+    pub display_order: i64,
     /// Domain the container serves on; the custom domain when set, otherwise internal_domain.
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub domain: Option<String>,
@@ -102,10 +112,19 @@ pub struct Container {
     /// Whether a template-rendered container can change version; omitted when false.
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub supports_version_change: Option<bool>,
+    /// ID of the container's deployment on its host.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub tinfoild_deployment_id: Option<String>,
     /// Boot progress reported by the update deployment as JSON, or null when none was reported.
     pub update_boot_stages: serde_json::Value,
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub update_completed_at: Option<String>,
+    /// Configuration a pending update relaunches the container with, such as variables, secrets, ssh_keys, cpus and memory_mb.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub update_config: Option<serde_json::Value>,
+    /// ID of the update candidate's deployment on its host while an update runs.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub update_deployment_id: Option<String>,
     /// Host an in-progress update moves the container to; omitted when it stays on the same host.
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub update_host_name: Option<String>,

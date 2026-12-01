@@ -98,7 +98,17 @@ func (o *ContainerProjectListItem) UnmarshalJSON(data []byte) error {
 			projected0.Write(value)
 		}
 		switch key {
+			case "clerk_org_id":
+
 			case "created_at":
+
+			case "display_order":
+
+			case "github_repository_id":
+
+			case "group_name":
+
+			case "group_order":
 
 			case "hold_by_default":
 

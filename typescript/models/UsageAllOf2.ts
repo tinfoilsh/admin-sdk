@@ -4,9 +4,14 @@
  * Tinfoil Controlplane API — 0.1.0
  * Manage inference API keys, read usage and invoices, and manage Tinfoil confidential containers, their configuration, and the organization resources they use. Authenticate with an admin API key sent as a bearer token.
  */
+import type { BillingInfo } from './BillingInfo';
+import type { ContainerUsage } from './ContainerUsage';
 import type { UsageAllOf2KeysAdditionalProperty } from './UsageAllOf2KeysAdditionalProperty';
+import type { UsageTimeSeries } from './UsageTimeSeries';
 
 export interface UsageAllOf2 {
+  readonly billing?: BillingInfo;
+  readonly container_usage?: ContainerUsage;
   /**
    * Cost in US dollars.
    */
@@ -15,4 +20,5 @@ export interface UsageAllOf2 {
    * Usage by API key name.
    */
   readonly keys: Record<string, UsageAllOf2KeysAdditionalProperty>;
+  readonly time_series?: UsageTimeSeries;
 }

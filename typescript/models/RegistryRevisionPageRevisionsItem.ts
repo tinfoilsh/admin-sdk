@@ -29,7 +29,10 @@ export interface RegistryRevisionPageRevisionsItem {
   readonly id: string;
   readonly name: string;
   readonly private: boolean;
-  readonly published_at: string;
+  /**
+   * When the revision was first endorsed, or null while endorsement is pending.
+   */
+  readonly published_at: string | null;
   readonly published_with_key?: RegistryPublishedWithKey;
   readonly source?: RegistryRevisionSource;
 }

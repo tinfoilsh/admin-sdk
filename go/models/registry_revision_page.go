@@ -6,6 +6,8 @@
 package models
 
 type RegistryRevisionPage struct {
+	// Always true. Signals that each revision's published_at is its first endorsement time.
+	HistoryAvailable bool `json:"history_available"`
 	// Pass as after to get the next page; null on the last page.
 	NextAfter *string `json:"next_after,omitempty"`
 	Revisions []RegistryRevisionPageRevisionsItem `json:"revisions"`

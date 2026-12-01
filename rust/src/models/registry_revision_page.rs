@@ -8,6 +8,8 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RegistryRevisionPage {
+    /// Always true. Signals that each revision's published_at is its first endorsement time.
+    pub history_available: bool,
     /// Pass as after to get the next page; null on the last page.
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub next_after: Option<String>,

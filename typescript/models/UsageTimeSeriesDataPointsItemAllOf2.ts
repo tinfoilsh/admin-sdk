@@ -4,13 +4,13 @@
  * Tinfoil Controlplane API — 0.1.0
  * Manage inference API keys, read usage and invoices, and manage Tinfoil confidential containers, their configuration, and the organization resources they use. Authenticate with an admin API key sent as a bearer token.
  */
-import type { ModelUsage } from './ModelUsage';
+import type { UsageTimeSeriesDataPointsItemAllOf2ModelsAdditionalProperty } from './UsageTimeSeriesDataPointsItemAllOf2ModelsAdditionalProperty';
 
 export interface UsageTimeSeriesDataPointsItemAllOf2 {
   /**
    * Usage in the bucket by model ID.
    */
-  readonly models: Record<string, ModelUsage>;
+  readonly models: Record<string, UsageTimeSeriesDataPointsItemAllOf2ModelsAdditionalProperty>;
   /**
    * Start of the bucket.
    */

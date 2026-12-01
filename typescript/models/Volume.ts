@@ -6,6 +6,18 @@
  */
 export interface Volume {
   /**
+   * When storage billing for the volume ended, or null while it is billed.
+   */
+  readonly billing_ended_at: string | null;
+  /**
+   * ID of the organization that owns the volume, or null for a personal volume.
+   */
+  readonly clerk_org_id: string | null;
+  /**
+   * ID of the user who owns a personal volume, or null for an organization volume.
+   */
+  readonly clerk_user_id: string | null;
+  /**
    * Container the volume is attached to, if any.
    */
   readonly container_id: string | null;

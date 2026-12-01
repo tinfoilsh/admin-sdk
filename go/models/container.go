@@ -9,6 +9,10 @@ package models
 type Container struct {
 	// Boot progress reported by the deployment as JSON, or null when none was reported.
 	BootStages any `json:"boot_stages"`
+	// ID of the organization that owns the container, or null for a personal container.
+	ClerkOrgId *string `json:"clerk_org_id,omitempty"`
+	// ID of the user who created the container.
+	ClerkUserId *string `json:"clerk_user_id,omitempty"`
 	// Saved tinfoil-config.yml contents.
 	Config *string `json:"config,omitempty"`
 	// Config registry name backing the deployment, when config-backed.
@@ -22,6 +26,10 @@ type Container struct {
 	Debug bool `json:"debug"`
 	DeployCompletedAt *string `json:"deploy_completed_at,omitempty"`
 	DeployStartedAt *string `json:"deploy_started_at,omitempty"`
+	// Whether the container was launched with confidential computing mode turned off.
+	DisableCcMode bool `json:"disable_cc_mode"`
+	// Position of the container within its project.
+	DisplayOrder int `json:"display_order"`
 	// Domain the container serves on; the custom domain when set, otherwise internal_domain.
 	Domain *string `json:"domain,omitempty"`
 	ErrorMessage *string `json:"error_message,omitempty"`
@@ -72,9 +80,15 @@ type Container struct {
 	Status string `json:"status"`
 	// Whether a template-rendered container can change version; omitted when false.
 	SupportsVersionChange *bool `json:"supports_version_change,omitempty"`
+	// ID of the container's deployment on its host.
+	TinfoildDeploymentId *string `json:"tinfoild_deployment_id,omitempty"`
 	// Boot progress reported by the update deployment as JSON, or null when none was reported.
 	UpdateBootStages any `json:"update_boot_stages"`
 	UpdateCompletedAt *string `json:"update_completed_at,omitempty"`
+	// Configuration a pending update relaunches the container with, such as variables, secrets, ssh_keys, cpus and memory_mb.
+	UpdateConfig *any `json:"update_config,omitempty"`
+	// ID of the update candidate's deployment on its host while an update runs.
+	UpdateDeploymentId *string `json:"update_deployment_id,omitempty"`
 	// Host an in-progress update moves the container to; omitted when it stays on the same host.
 	UpdateHostName *string `json:"update_host_name,omitempty"`
 	// Published SSH port of the update deployment; omitted when none.

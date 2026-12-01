@@ -9,6 +9,9 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ContainerUpdateStatus {
     pub has_update: bool,
+    /// ID of the update candidate's deployment on its host. Present when has_update is true.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub update_deployment_id: Option<String>,
     /// Present when has_update is true. pending is queued, deploying is submitted and booting, started means the enclave is running startup checks, ready means healthy and ready for traffic or held for promotion, and failed means deployment or startup checks failed.
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub update_status: Option<String>,

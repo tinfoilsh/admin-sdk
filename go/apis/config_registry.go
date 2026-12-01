@@ -206,6 +206,14 @@ type ReadRegistryConfigResponse struct {
 	Status200 *any
 }
 
+func (r *ReadRegistryConfigResponse) ContentDispositionHeader() (string, bool) {
+	values := r.Raw.Header.Values("Content-Disposition")
+	if len(values) == 0 {
+		return "", false
+	}
+	return values[0], true
+}
+
 func (r *ReadRegistryConfigResponse) XConfigDigestHeader() (string, bool) {
 	values := r.Raw.Header.Values("X-Config-Digest")
 	if len(values) == 0 {

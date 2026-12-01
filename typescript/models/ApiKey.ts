@@ -6,6 +6,18 @@
  */
 export interface ApiKey {
   /**
+   * Whether the key is a chat key that Tinfoil Chat issued.
+   */
+  readonly chat: boolean;
+  /**
+   * ID of the organization that owns the key, or null for a personal key.
+   */
+  readonly clerk_org_id: string | null;
+  /**
+   * ID of the user who created the key.
+   */
+  readonly clerk_user_id: string;
+  /**
    * Spend so far in nanodollars.
    */
   readonly cost_used_nanos: number;
@@ -16,6 +28,10 @@ export interface ApiKey {
    */
   readonly expires_at: string | null;
   readonly input_tokens_used: number;
+  /**
+   * Whether the key is an admin key.
+   */
+  readonly is_admin: boolean;
   /**
    * Whether the caller created the key.
    */
@@ -38,7 +54,7 @@ export interface ApiKey {
    */
   readonly max_output_tokens: number | null;
   /**
-   * Custom metadata attached to the key.
+   * Custom metadata attached to the key, or null if it has none.
    */
   readonly metadata: unknown;
   readonly name: string | null;
@@ -52,6 +68,10 @@ export interface ApiKey {
    */
   readonly public_id: string;
   readonly request_count: number;
+  /**
+   * The admin key's scope, or null for an inference key.
+   */
+  readonly scope: unknown;
   /**
    * Percentage of a cap at which the warning is sent.
    */

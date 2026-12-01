@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct UsageTimeSeriesDataPointsItemAllOf2 {
     /// Usage in the bucket by model ID.
-    pub models: std::collections::HashMap<String, super::ModelUsage>,
+    pub models: std::collections::HashMap<String, super::UsageTimeSeriesDataPointsItemAllOf2ModelsAdditionalProperty>,
     /// Start of the bucket.
     pub time: String,
 }

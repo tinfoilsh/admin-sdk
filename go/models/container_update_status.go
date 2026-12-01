@@ -7,6 +7,8 @@ package models
 
 type ContainerUpdateStatus struct {
 	HasUpdate bool `json:"has_update"`
+	// ID of the update candidate's deployment on its host. Present when has_update is true.
+	UpdateDeploymentId *string `json:"update_deployment_id,omitempty"`
 	// Present when has_update is true. pending is queued, deploying is submitted and booting, started means the enclave is running startup checks, ready means healthy and ready for traffic or held for promotion, and failed means deployment or startup checks failed.
 	UpdateStatus *string `json:"update_status,omitempty"`
 	// Version the update deploys. Present when has_update is true.

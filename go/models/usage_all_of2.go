@@ -6,8 +6,11 @@
 package models
 
 type UsageAllOf2 struct {
+	Billing *BillingInfo `json:"billing,omitempty"`
+	ContainerUsage *ContainerUsage `json:"container_usage,omitempty"`
 	// Cost in US dollars.
 	Cost float64 `json:"cost"`
 	// Usage by API key name.
 	Keys map[string]UsageAllOf2KeysAdditionalProperty `json:"keys"`
+	TimeSeries *UsageTimeSeries `json:"time_series,omitempty"`
 }

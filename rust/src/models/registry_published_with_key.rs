@@ -6,7 +6,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// The admin key a revision was published with. Present only when an admin key published it.
+/// The admin key a revision was published with. Present only when an admin key published it, and only to the revision's owner.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RegistryPublishedWithKey {
     /// Hex SHA-256 digest of the admin key, the same as its public_id.

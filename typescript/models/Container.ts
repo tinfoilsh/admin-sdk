@@ -18,6 +18,14 @@ export interface Container {
    */
   readonly boot_stages: unknown;
   /**
+   * ID of the organization that owns the container, or null for a personal container.
+   */
+  readonly clerk_org_id: string | null;
+  /**
+   * ID of the user who created the container.
+   */
+  readonly clerk_user_id: string | null;
+  /**
    * Saved tinfoil-config.yml contents.
    */
   readonly config: string | null;
@@ -38,6 +46,14 @@ export interface Container {
   readonly debug: boolean;
   readonly deploy_completed_at: string | null;
   readonly deploy_started_at: string | null;
+  /**
+   * Whether the container was launched with confidential computing mode turned off.
+   */
+  readonly disable_cc_mode: boolean;
+  /**
+   * Position of the container within its project.
+   */
+  readonly display_order: number;
   /**
    * Domain the container serves on; the custom domain when set, otherwise internal_domain.
    */
@@ -131,10 +147,22 @@ export interface Container {
    */
   readonly supports_version_change?: boolean;
   /**
+   * ID of the container's deployment on its host.
+   */
+  readonly tinfoild_deployment_id: string | null;
+  /**
    * Boot progress reported by the update deployment as JSON, or null when none was reported.
    */
   readonly update_boot_stages: unknown;
   readonly update_completed_at: string | null;
+  /**
+   * Configuration a pending update relaunches the container with, such as variables, secrets, ssh_keys, cpus and memory_mb.
+   */
+  readonly update_config: unknown;
+  /**
+   * ID of the update candidate's deployment on its host while an update runs.
+   */
+  readonly update_deployment_id: string | null;
   /**
    * Host an in-progress update moves the container to; omitted when it stays on the same host.
    */

@@ -79,6 +79,8 @@ func (o *ModelUsage) UnmarshalJSON(data []byte) error {
 		}
 		switch key {
 			case "cost":
+
+			case "usage_metric":
 			default:
 			if projected0.Len() > 1 {
 				projected0.WriteString(",")

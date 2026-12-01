@@ -8,6 +8,15 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Volume {
+    /// When storage billing for the volume ended, or null while it is billed.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub billing_ended_at: Option<String>,
+    /// ID of the organization that owns the volume, or null for a personal volume.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub clerk_org_id: Option<String>,
+    /// ID of the user who owns a personal volume, or null for an organization volume.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub clerk_user_id: Option<String>,
     /// Container the volume is attached to, if any.
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub container_id: Option<String>,

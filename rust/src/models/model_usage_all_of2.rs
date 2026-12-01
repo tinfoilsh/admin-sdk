@@ -10,4 +10,7 @@ use serde::{Deserialize, Serialize};
 pub struct ModelUsageAllOf2 {
     /// Cost in US dollars.
     pub cost: f64,
+    /// What the model is billed by. Omitted for a model without a price.
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub usage_metric: Option<String>,
 }

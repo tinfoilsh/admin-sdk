@@ -35,4 +35,4 @@ const containers = await api.listContainers();
 
 ## Regenerating
 
-`./generate.sh` regenerates all three clients from `openapi.yaml`. A daily workflow fetches the document from https://api.tinfoil.sh/openapi.yaml and opens a pull request when the clients change.
+`./generate.sh` regenerates all three clients from https://api.tinfoil.sh/openapi.yaml. CI, which also runs daily, fails when the committed clients no longer match it.

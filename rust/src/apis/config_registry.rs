@@ -779,6 +779,10 @@ pub struct ReadRegistryConfigResponse {
 }
 
 impl ReadRegistryConfigResponse {
+    pub fn content_disposition_header(&self) -> Option<&str> {
+        self.headers.get("Content-Disposition")?.to_str().ok()
+    }
+
     pub fn x_config_digest_header(&self) -> Option<&str> {
         self.headers.get("X-Config-Digest")?.to_str().ok()
     }

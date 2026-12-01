@@ -8,6 +8,10 @@ import type { RegistryRevisionPageRevisionsItem } from './RegistryRevisionPageRe
 
 export interface RegistryRevisionPage {
   /**
+   * Always true. Signals that each revision's published_at is its first endorsement time.
+   */
+  readonly history_available: boolean;
+  /**
    * Pass as after to get the next page; null on the last page.
    */
   readonly next_after: string | null;

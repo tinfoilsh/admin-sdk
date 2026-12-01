@@ -78,9 +78,15 @@ func (o *Usage) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		switch key {
+			case "billing":
+
+			case "container_usage":
+
 			case "cost":
 
 			case "keys":
+
+			case "time_series":
 			default:
 			if projected0.Len() > 1 {
 				projected0.WriteString(",")

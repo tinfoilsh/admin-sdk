@@ -82,7 +82,7 @@ export interface ApiResolveRegistryRevisionRequest {
 
 export interface ApiSearchRegistryRevisionsRequest {
   /**
-   * Only list names that start with this prefix, such as /acme/ or /acme/my-app/.
+   * Only list names under this prefix, such as /acme or /acme/my-app.
    */
   prefix?: string;
   /**
@@ -166,6 +166,12 @@ export type ClearRegistrySourceRawResponse =
 export type PreviewRegistrySourceRawResponse =
   | (JSONApiResponse<RegistrySourcePreview> & { status: 200 })
   | (JSONApiResponse<unknown> & HttpSuccessResponse);
+
+export function getReadRegistryConfigContentDispositionHeader(
+  response: ReadRegistryConfigRawResponse,
+): string | undefined {
+  return response.headers.get('Content-Disposition') ?? undefined;
+}
 
 export function getReadRegistryConfigXConfigDigestHeader(
   response: ReadRegistryConfigRawResponse,

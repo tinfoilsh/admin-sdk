@@ -8,8 +8,14 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct UsageAllOf2 {
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub billing: Option<super::BillingInfo>,
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub container_usage: Option<super::ContainerUsage>,
     /// Cost in US dollars.
     pub cost: f64,
     /// Usage by API key name.
     pub keys: std::collections::HashMap<String, super::UsageAllOf2KeysAdditionalProperty>,
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub time_series: Option<super::UsageTimeSeries>,
 }

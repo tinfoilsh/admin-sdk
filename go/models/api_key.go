@@ -6,6 +6,12 @@
 package models
 
 type ApiKey struct {
+	// Whether the key is a chat key that Tinfoil Chat issued.
+	Chat bool `json:"chat"`
+	// ID of the organization that owns the key, or null for a personal key.
+	ClerkOrgId *string `json:"clerk_org_id,omitempty"`
+	// ID of the user who created the key.
+	ClerkUserId string `json:"clerk_user_id"`
 	// Spend so far in nanodollars.
 	CostUsedNanos int64 `json:"cost_used_nanos"`
 	CreatedAt string `json:"created_at"`
@@ -13,6 +19,8 @@ type ApiKey struct {
 	// When the key expires, or null if it does not.
 	ExpiresAt *string `json:"expires_at,omitempty"`
 	InputTokensUsed int64 `json:"input_tokens_used"`
+	// Whether the key is an admin key.
+	IsAdmin bool `json:"is_admin"`
 	// Whether the caller created the key.
 	IsOwner *bool `json:"is_owner,omitempty"`
 	// The key value, masked for organization keys other members created.
@@ -24,8 +32,8 @@ type ApiKey struct {
 	MaxInputTokens *int64 `json:"max_input_tokens,omitempty"`
 	// Output token cap, or null for none.
 	MaxOutputTokens *int64 `json:"max_output_tokens,omitempty"`
-	// Custom metadata attached to the key.
-	Metadata any `json:"metadata"`
+	// Custom metadata attached to the key, or null if it has none.
+	Metadata *any `json:"metadata,omitempty"`
 	Name *string `json:"name,omitempty"`
 	// Whether the key's creator is emailed as any cap is approached or reached.
 	NotifyOnTokenLimit bool `json:"notify_on_token_limit"`
@@ -33,6 +41,8 @@ type ApiKey struct {
 	// Stable identifier of the key. Use it to update or delete the key, and as key_id to filter usage.
 	PublicId string `json:"public_id"`
 	RequestCount int64 `json:"request_count"`
+	// The admin key's scope, or null for an inference key.
+	Scope *any `json:"scope,omitempty"`
 	// Percentage of a cap at which the warning is sent.
 	TokenLimitNotifyThresholdPercent int `json:"token_limit_notify_threshold_percent"`
 	TokensUsed int64 `json:"tokens_used"`
